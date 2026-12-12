@@ -7,8 +7,10 @@ MIR=("https://overpass-api.de" "https://overpass.kumi.systems" "https://overpass
 for r in 0 1 2 3; do for c in 0 1 2 3; do
   # only the previously missing areas: lower-left tile (r<2,c<2 in old 2x2 terms => rows 0-1, cols 0-1 of this 4x4... except 00_10) and upper-right
   need=0
-  [ $r -lt 2 ] && [ $c -lt 2 ] && need=1
-  [ $r -ge 2 ] && [ $c -ge 2 ] && need=1
+  [ $r = 0 ] && [ $c = 1 ] && need=1
+  [ $r = 2 ] && [ $c = 2 ] && need=1
+  [ $r = 2 ] && [ $c = 3 ] && need=1
+  [ $r = 3 ] && [ $c = 2 ] && need=1
   [ $need = 0 ] && continue
   bb="${ROWS[$r]},${COLS[$c]},${ROWS[$((r+1))]},${COLS[$((c+1))]}"
   q="[out:xml][timeout:120];(way[highway]($bb);way[landuse]($bb);way[natural]($bb);way[waterway]($bb);way[leisure]($bb);way[amenity=parking]($bb);rel[landuse]($bb);rel[natural]($bb);rel[leisure]($bb);node[natural=tree]($bb);node[highway=traffic_signals]($bb);node[highway=crossing]($bb););(._;>;);out;"
