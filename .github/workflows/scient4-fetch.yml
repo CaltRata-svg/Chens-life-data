@@ -1,0 +1,23 @@
+name: scient4-fetch
+on:
+  push:
+    branches: [scient4-fetch]
+    paths: [".github/workflows/scient4-fetch.yml"]
+permissions:
+  contents: write
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
+    steps:
+      - uses: actions/checkout@v4
+      - run: cd scient4-fetch && bash fetch.sh
+        timeout-minutes: 40
+        continue-on-error: true
+      - run: |
+          git config user.name bot
+          git config user.email bot@example.com
+          git add -A scient4-fetch/data
+          git commit -m "data" || true
+          git push origin HEAD:scient4-fetch
+        if: always()
